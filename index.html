@@ -1,0 +1,1280 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="BambuÁudio — ferramentas de áudio gratuitas no navegador: converter MP3/WAV/M4A/OGG/FLAC, cortar, juntar, mudar velocidade e tom, normalizar volume, remover silêncio, gravar pelo microfone e extrair áudio de vídeo. Sem login, sem limite, seu arquivo não sai do aparelho.">
+<meta name="google-adsense-account" content="ca-pub-5726177251340565">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20x%3D%221.5%22%20y%3D%221.5%22%20width%3D%2245%22%20height%3D%2245%22%20rx%3D%2212%22%20fill%3D%22%23312e81%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%227%22%20width%3D%226%22%20height%3D%2234%22%20rx%3D%223%22%20fill%3D%22%237ee2a8%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2217.5%22%20width%3D%226%22%20height%3D%222.4%22%20fill%3D%22%23312e81%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2228.5%22%20width%3D%226%22%20height%3D%222.4%22%20fill%3D%22%23312e81%22%2F%3E%3Cg%20fill%3D%22%23ffffff%22%3E%3Crect%20x%3D%2219%22%20y%3D%2220%22%20width%3D%223.4%22%20height%3D%228%22%20rx%3D%221.7%22%2F%3E%3Crect%20x%3D%2225%22%20y%3D%2215%22%20width%3D%223.4%22%20height%3D%2218%22%20rx%3D%221.7%22%2F%3E%3Crect%20x%3D%2231%22%20y%3D%2218%22%20width%3D%223.4%22%20height%3D%2212%22%20rx%3D%221.7%22%2F%3E%3Crect%20x%3D%2237%22%20y%3D%2221.5%22%20width%3D%223.4%22%20height%3D%225%22%20rx%3D%221.7%22%2F%3E%3C/g%3E%3C/svg%3E">
+<title>BambuÁudio — converter, cortar e editar áudio grátis no navegador</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3XKNFJ2JWL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3XKNFJ2JWL');</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5726177251340565" crossorigin="anonymous"></script>
+<style>
+:root{color-scheme:light dark;
+--bg:#eef0fb;--surface:#fff;--surface2:#e3e6f8;--ink:#191b33;--muted:#5b5e82;--line:#d3d7f0;
+--accent:#4f46e5;--accent-ink:#fff;--accent-soft:#e6e4fd;--coral:#e4572e;--green:#0e7a4e;
+--warn-bg:#fdf3d7;--warn-ink:#7a5b00;--warn-line:#ecd27a;--err-bg:#fde8e8;--err-ink:#9b1c1c;--err-line:#f3b8b8;
+--ok:#0e7a4e;--shadow:0 1px 2px rgba(30,25,90,.06),0 8px 24px rgba(30,25,90,.08);--radius:14px}
+@media (prefers-color-scheme:dark){:root{
+--bg:#0c0d1d;--surface:#161832;--surface2:#1f2145;--ink:#e8e9f8;--muted:#9a9dc4;--line:#2b2e57;
+--accent:#a5b4fc;--accent-ink:#1e1b4b;--accent-soft:#272457;--coral:#ff7a4d;--green:#2fbf71;
+--warn-bg:#2e270e;--warn-ink:#f2d06b;--warn-line:#5c4d16;--err-bg:#331414;--err-ink:#f3a3a3;--err-line:#5f2626;
+--ok:#2fbf71;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+button,select,input[type="text"],input[type="number"]{min-height:38px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hidden{display:none!important}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.header-in{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem;background:none;border:0;padding:4px 0;color:var(--ink)}
+.brand .au{color:var(--accent)}.brand svg{flex:none}.header-spacer{flex:1}
+.fam-badge{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--muted);font-weight:700;font-size:.85rem;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px;min-height:36px}
+.fam-badge:hover{color:var(--accent);border-color:var(--accent)}
+.fam-badge svg{color:var(--green);flex:none}
+.lang-switch{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.lang-switch button{border:0;background:none;padding:7px 13px;min-height:36px;font-size:.85rem;font-weight:700;color:var(--muted)}
+.lang-switch button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.hero{padding:42px 0 6px;text-align:center}
+.hero h1{font-size:clamp(1.7rem,4.5vw,2.55rem);line-height:1.15;margin:0 0 10px;letter-spacing:-.02em;font-weight:800}
+.hero h1 .hl{color:var(--accent)}
+.hero p{margin:0 auto;max-width:660px;color:var(--muted);font-size:1.02rem}
+.badges{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:20px 0 0}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:.86rem;font-weight:600;color:var(--muted)}
+.badge svg{color:var(--accent);flex:none}
+.search-row{max-width:560px;margin:24px auto 0;position:relative}
+.search-row svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.search-row input{width:100%;padding:13px 16px 13px 44px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:1rem;box-shadow:var(--shadow);outline:none;min-height:48px}
+.search-row input:focus{border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;padding:30px 0 20px}
+.card{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card .ic{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.card.hero-card{grid-column:span 2;background:linear-gradient(120deg,var(--accent-soft),var(--surface) 70%)}
+.card.hero-card .ic{background:var(--accent);color:var(--accent-ink)}
+.card h2{margin:0;font-size:1.05rem;font-weight:800}
+.card p{margin:0;color:var(--muted);font-size:.92rem}
+.card .tag{align-self:flex-start;font-size:.72rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--coral);border:1px solid color-mix(in srgb,var(--coral) 45%,transparent);border-radius:999px;padding:2px 9px}
+@media (max-width:560px){.card.hero-card{grid-column:span 1}}
+.empty-msg{text-align:center;color:var(--muted);padding:30px 0 50px}
+.tool-view{padding:26px 0 10px}
+.back-btn{background:none;border:0;color:var(--accent);font-weight:800;padding:8px 0;min-height:40px}
+.tool-view h1{font-size:clamp(1.45rem,3.6vw,2rem);margin:2px 0 6px;letter-spacing:-.02em;font-weight:800}
+.tool-view .sub{color:var(--muted);margin:0 0 20px;max-width:680px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.drop{border:2px dashed var(--line);border-radius:var(--radius);padding:34px 18px;text-align:center;color:var(--muted);transition:border-color .15s,background .15s}
+.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.drop svg{color:var(--accent)}
+.drop p{margin:10px 0 4px;font-weight:700;color:var(--ink)}
+.drop .hint{font-size:.88rem;margin:0 0 14px}
+.file-list{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.file-list li{display:flex;align-items:center;gap:10px;background:var(--surface2);border-radius:10px;padding:9px 12px;font-size:.92rem}
+.file-list .fn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.file-list .fs{color:var(--muted);flex:none}
+.icon-btn{background:none;border:1px solid var(--line);border-radius:8px;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;color:var(--muted);flex:none}
+.icon-btn:hover{color:var(--accent);border-color:var(--accent)}
+.icon-btn:disabled{opacity:.35;cursor:default}
+.controls{display:flex;flex-wrap:wrap;gap:16px 22px;margin-top:20px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:.88rem;font-weight:700;color:var(--muted)}
+.field select,.field input[type="number"]{padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:1rem;color:var(--ink)}
+.field input[type="range"]{width:220px;max-width:70vw;accent-color:var(--accent);min-height:36px}
+.field .val{color:var(--accent);font-weight:800}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface);flex-wrap:wrap}
+.seg button{border:0;background:none;padding:8px 15px;min-height:38px;font-size:.9rem;font-weight:700;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:12px 24px;font-weight:800;font-size:1rem;text-decoration:none;min-height:48px}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:var(--surface);color:var(--accent);border:1px solid var(--accent)}
+.btn.danger{background:var(--coral);color:#fff}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;align-items:center}
+.note{margin-top:16px;font-size:.9rem;color:var(--muted)}
+.msg{margin-top:16px;border-radius:10px;padding:12px 16px;font-size:.93rem;display:none}
+.msg.show{display:block}
+.msg.err{background:var(--err-bg);color:var(--err-ink);border:1px solid var(--err-line)}
+.msg.warn{background:var(--warn-bg);color:var(--warn-ink);border:1px solid var(--warn-line)}
+.msg.ok{background:color-mix(in srgb,var(--ok) 12%,transparent);color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 40%,transparent)}
+.progress-area{margin-top:20px}
+.progress-track{height:10px;border-radius:999px;background:var(--surface2);overflow:hidden}
+.progress-bar{height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .25s}
+.progress-line{margin:8px 0 0;color:var(--muted);font-size:.9rem;font-weight:600}
+.result-box{margin-top:22px;border:1px solid color-mix(in srgb,var(--ok) 45%,transparent);background:color-mix(in srgb,var(--ok) 7%,transparent);border-radius:var(--radius);padding:18px}
+.result-box h3{margin:0 0 12px;font-size:1.02rem;overflow-wrap:anywhere}
+.result-box audio{width:100%}
+.size-compare{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;color:var(--muted);font-size:.92rem;font-weight:600}
+.size-compare .save{color:var(--ok)}
+.status-line{margin:10px 0 0;font-size:.92rem;color:var(--muted)}
+.wave-wrap{margin-top:18px}
+.wave-wrap canvas{width:100%;height:120px;display:block;background:var(--surface2);border-radius:10px;touch-action:none;cursor:ew-resize}
+.wave-times{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem;font-weight:700;margin-top:6px}
+.info-table{width:100%;border-collapse:collapse;margin-top:16px;font-size:.96rem}
+.info-table th,.info-table td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+.info-table th{color:var(--muted);font-weight:700;width:42%}
+.rec-dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--coral);margin-right:8px;vertical-align:baseline}
+.rec-dot.live{animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.rec-dot.live{animation:none}.card{transition:none}}
+.rec-time{font-size:2rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.ad-slot{margin:34px auto 6px;max-width:728px;min-height:0;text-align:center}
+.ad-slot ins{display:block}
+footer{border-top:1px solid var(--line);margin-top:36px;padding:26px 0 40px;color:var(--muted);font-size:.92rem}
+footer .fam-title{font-weight:800;color:var(--ink);margin:0 0 10px;display:flex;align-items:center;gap:8px}
+footer .fam-title svg{color:var(--green)}
+nav.fam{display:flex;flex-wrap:wrap;gap:8px 10px}
+nav.fam a{color:var(--muted);text-decoration:none;font-weight:600;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;min-height:36px;display:inline-flex;align-items:center}
+nav.fam a:hover{color:var(--accent);border-color:var(--accent)}
+nav.fam a[aria-current="page"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+#footerNote{margin:0 0 18px}
+@media (max-width:560px){.header-in{padding:10px 14px}.wrap{padding:0 14px}.panel{padding:16px}.field input[type="range"]{width:180px}}
+</style>
+</head>
+<body>
+<header><div class="header-in">
+<button class="brand" id="brandBtn" aria-label="BambuÁudio">
+<svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><rect x="1.5" y="1.5" width="45" height="45" rx="12" fill="#312e81"/><rect x="7" y="7" width="6" height="34" rx="3" fill="#7ee2a8"/><rect x="7" y="17.5" width="6" height="2.4" fill="#312e81"/><rect x="7" y="28.5" width="6" height="2.4" fill="#312e81"/><g fill="#ffffff"><rect x="19" y="20" width="3.4" height="8" rx="1.7"/><rect x="25" y="15" width="3.4" height="18" rx="1.7"/><rect x="31" y="18" width="3.4" height="12" rx="1.7"/><rect x="37" y="21.5" width="3.4" height="5" rx="1.7"/></g></svg>
+<span>Bambu<span class="au">Áudio</span></span></button>
+<a class="fam-badge" href="https://mariobignami.github.io/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 22V8"/><path d="M12 8C12 5 9.5 3 6 3c0 3.5 2 5.5 6 5z"/><path d="M12 13c0-3 2.5-5 6-5 0 3.5-2 5.5-6 5z"/></svg><span id="famBadge">Família Bambu</span></a>
+<div class="header-spacer"></div>
+<div class="lang-switch" role="group" aria-label="Language">
+<button type="button" data-lang="pt" aria-pressed="true">PT</button>
+<button type="button" data-lang="en" aria-pressed="false">EN</button>
+<button type="button" data-lang="es" aria-pressed="false">ES</button>
+</div>
+</div></header>
+
+<main class="wrap">
+<section id="homeView">
+<div class="hero">
+<h1 id="heroTitle"></h1>
+<p id="heroSub"></p>
+<div class="badges" id="badges"></div>
+<div class="search-row">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+<input type="text" id="searchInput" autocomplete="off">
+</div>
+</div>
+<div class="grid" id="toolGrid"></div>
+<p class="empty-msg hidden" id="emptyMsg"></p>
+</section>
+
+<section id="toolView" class="tool-view hidden">
+<button class="back-btn" id="backBtn" type="button"></button>
+<h1 id="toolTitle"></h1>
+<p class="sub" id="toolSub"></p>
+<div class="panel" id="toolPanel"></div>
+</section>
+
+<div class="ad-slot" id="adSlot">
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5726177251340565" data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+</main>
+
+<footer><div class="wrap">
+<p id="footerNote"></p>
+<p class="fam-title"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 22V8"/><path d="M12 8C12 5 9.5 3 6 3c0 3.5 2 5.5 6 5z"/><path d="M12 13c0-3 2.5-5 6-5 0 3.5-2 5.5-6 5z"/></svg><span id="famTitle">Família Bambu</span></p>
+<nav class="fam" id="familyLinks" aria-label="Bambu"></nav>
+</div></footer>
+
+<script>
+'use strict';
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+/* ---------- i18n ---------- */
+var I18N={
+pt:{
+ heroTitle:'Edite áudio <span class="hl">grátis</span>, direto no navegador',
+ heroSub:'Converter, cortar, juntar, mudar velocidade e tom, gravar e muito mais. Sem login, sem fila, sem marca d’água — e seu arquivo nunca sai do aparelho.',
+ badge1:'100% no seu aparelho',badge2:'Sem login',badge3:'Sem limite de tamanho',badge4:'Sem marca d’água',
+ searchPh:'Buscar ferramenta…',emptyMsg:'Nenhuma ferramenta encontrada com esse nome.',
+ back:'← Todas as ferramentas',famBadge:'Família Bambu',famTitle:'Família Bambu',portal:'Portal',
+ footerNote:'BambuÁudio faz parte da Família Bambu: ferramentas gratuitas que rodam no seu navegador. Nenhum arquivo é enviado para servidor algum.',
+ convert:'Converter áudio',convertDesc:'MP3, WAV, M4A, OGG, FLAC e AAC — de qualquer formato para qualquer formato.',convertTag:'Mais usado',
+ cut:'Cortar áudio',cutDesc:'Escolha início e fim na forma de onda, com fade in e fade out.',
+ join:'Juntar áudios',joinDesc:'Una vários arquivos em um só, na ordem que você quiser.',
+ speed:'Velocidade e tom',speedDesc:'Acelere, desacelere ou deixe a voz mais grave/aguda, sem um afetar o outro.',
+ volume:'Volume',volumeDesc:'Aumente, diminua ou normalize o volume para o padrão de streaming.',
+ silence:'Remover silêncio',silenceDesc:'Corta o silêncio do início e do fim e encurta pausas longas.',
+ record:'Gravar pelo microfone',recordDesc:'Grave sua voz e baixe em MP3 ou WAV, sem instalar nada.',recordTag:'Novo',
+ extract:'Extrair áudio de vídeo',extractDesc:'Tire o MP3 de um MP4, MOV ou WebM em segundos.',
+ info:'Informações do arquivo',infoDesc:'Duração, bitrate, canais, taxa de amostragem e codec.',
+ dropAudio:'Arraste seu áudio aqui',dropAudios:'Arraste seus áudios aqui',dropVideo:'Arraste seu vídeo aqui',
+ dropHint:'ou toque no botão para escolher do aparelho',choose:'Escolher arquivo',chooseMany:'Escolher arquivos',
+ addMore:'Adicionar mais',remove:'Remover',moveUp:'Mover para cima',moveDown:'Mover para baixo',
+ engineNote:'Na primeira vez, o motor de áudio (cerca de 30 MB) baixa e fica em cache. Depois disso tudo roda no seu aparelho, mesmo offline em parte. Arquivos muito longos podem demorar: o processamento é no seu processador.',
+ format:'Formato de saída',bitrate:'Qualidade (bitrate)',sampleRate:'Taxa de amostragem',keepRate:'Manter original',
+ runConvert:'Converter',runCut:'Cortar e baixar',runJoin:'Juntar e baixar',runSpeed:'Aplicar e baixar',
+ runVolume:'Aplicar e baixar',runSilence:'Remover silêncio',runExtract:'Extrair MP3',runInfo:'Analisar arquivo',
+ start:'Início (segundos)',end:'Fim (segundos)',fadeIn:'Fade in (segundos)',fadeOut:'Fade out (segundos)',
+ playSel:'Ouvir trecho',stopPlay:'Parar',selDur:'Trecho de {s}',
+ speedLbl:'Velocidade',pitchLbl:'Tom (semitons)',pitchHint:'Positivo = mais agudo, negativo = mais grave. 12 semitons = uma oitava.',
+ volMode:'Modo',volAdjust:'Ajustar volume',volNormalize:'Normalizar (streaming)',gainLbl:'Ganho',
+ normalizeHint:'Normaliza para −16 LUFS, o padrão de Spotify/YouTube, sem estourar os picos.',
+ maxPause:'Pausa máxima mantida',pauseSec:'{s} s',threshold:'Sensibilidade ao silêncio',
+ thrSoft:'Suave (−40 dB)',thrMid:'Média (−50 dB)',thrHard:'Forte (−60 dB)',
+ recStart:'Começar a gravar',recStop:'Parar gravação',recAgain:'Gravar de novo',
+ recHint:'O navegador vai pedir permissão para usar o microfone. A gravação fica só no seu aparelho.',
+ recReady:'Gravação pronta: {s}. Baixe no formato que quiser.',
+ dlOriginal:'Baixar original ({f})',dlMp3:'Baixar MP3',dlWav:'Baixar WAV',
+ micDenied:'Não consegui acessar o microfone. Verifique a permissão do navegador e tente de novo.',
+ micUnsupported:'Este navegador não suporta gravação pelo microfone.',
+ needFile:'Escolha um arquivo primeiro.',needTwo:'Adicione pelo menos dois áudios para juntar.',
+ badRange:'O fim precisa ser maior que o início.',
+ loadingEngine:'Baixando o motor de áudio (só na primeira vez)…',processing:'Processando…',
+ elapsed:'decorridos',cancel:'Cancelar',cancelled:'Cancelado. Nada foi baixado.',
+ failed:'Algo deu errado no processamento. Confira se o arquivo é um áudio válido e tente de novo.',
+ result:'Pronto',before:'Antes',after:'Depois',smaller:'{p}% menor',download:'Baixar arquivo',
+ infoName:'Arquivo',infoSize:'Tamanho',infoDur:'Duração',infoCodec:'Codec',infoBitrate:'Bitrate',
+ infoRate:'Taxa de amostragem',infoChannels:'Canais',mono:'Mono (1)',stereo:'Estéreo (2)',chN:'{n} canais',
+ unknown:'—',waveFail:'Não consegui desenhar a forma de onda deste arquivo, mas você ainda pode cortar pelos tempos.',
+ joinHint:'Os arquivos são unidos na ordem da lista. Formatos diferentes podem ser misturados.',
+ extractHint:'Funciona com MP4, MOV, WebM, MKV e outros vídeos que tenham faixa de áudio.',
+ infoHint:'A análise roda no seu aparelho; nada é enviado.',
+ durFmt:'{m} min {s} s'
+},
+en:{
+ heroTitle:'Edit audio <span class="hl">for free</span>, right in your browser',
+ heroSub:'Convert, trim, join, change speed and pitch, record and more. No login, no queue, no watermark — and your file never leaves your device.',
+ badge1:'100% on your device',badge2:'No login',badge3:'No size limit',badge4:'No watermark',
+ searchPh:'Search tools…',emptyMsg:'No tool found with that name.',
+ back:'← All tools',famBadge:'Bambu Family',famTitle:'Bambu Family',portal:'Portal',
+ footerNote:'BambuÁudio is part of the Bambu Family: free tools that run in your browser. No file is ever uploaded to a server.',
+ convert:'Convert audio',convertDesc:'MP3, WAV, M4A, OGG, FLAC and AAC — from any format to any format.',convertTag:'Most used',
+ cut:'Trim audio',cutDesc:'Pick start and end on the waveform, with fade in and fade out.',
+ join:'Join audios',joinDesc:'Merge several files into one, in the order you choose.',
+ speed:'Speed & pitch',speedDesc:'Speed up, slow down or make the voice deeper/higher, independently.',
+ volume:'Volume',volumeDesc:'Raise, lower or normalize volume to the streaming standard.',
+ silence:'Remove silence',silenceDesc:'Cuts silence at the start and end and shortens long pauses.',
+ record:'Record with microphone',recordDesc:'Record your voice and download MP3 or WAV, nothing to install.',recordTag:'New',
+ extract:'Extract audio from video',extractDesc:'Pull the MP3 out of an MP4, MOV or WebM in seconds.',
+ info:'File information',infoDesc:'Duration, bitrate, channels, sample rate and codec.',
+ dropAudio:'Drag your audio here',dropAudios:'Drag your audios here',dropVideo:'Drag your video here',
+ dropHint:'or tap the button to pick from your device',choose:'Choose file',chooseMany:'Choose files',
+ addMore:'Add more',remove:'Remove',moveUp:'Move up',moveDown:'Move down',
+ engineNote:'The first time, the audio engine (about 30 MB) downloads and is cached. After that everything runs on your device. Very long files can take a while: processing uses your own processor.',
+ format:'Output format',bitrate:'Quality (bitrate)',sampleRate:'Sample rate',keepRate:'Keep original',
+ runConvert:'Convert',runCut:'Trim & download',runJoin:'Join & download',runSpeed:'Apply & download',
+ runVolume:'Apply & download',runSilence:'Remove silence',runExtract:'Extract MP3',runInfo:'Analyze file',
+ start:'Start (seconds)',end:'End (seconds)',fadeIn:'Fade in (seconds)',fadeOut:'Fade out (seconds)',
+ playSel:'Play selection',stopPlay:'Stop',selDur:'Selection of {s}',
+ speedLbl:'Speed',pitchLbl:'Pitch (semitones)',pitchHint:'Positive = higher, negative = deeper. 12 semitones = one octave.',
+ volMode:'Mode',volAdjust:'Adjust volume',volNormalize:'Normalize (streaming)',gainLbl:'Gain',
+ normalizeHint:'Normalizes to −16 LUFS, the Spotify/YouTube standard, without clipping peaks.',
+ maxPause:'Longest pause kept',pauseSec:'{s} s',threshold:'Silence sensitivity',
+ thrSoft:'Soft (−40 dB)',thrMid:'Medium (−50 dB)',thrHard:'Strong (−60 dB)',
+ recStart:'Start recording',recStop:'Stop recording',recAgain:'Record again',
+ recHint:'Your browser will ask permission to use the microphone. The recording stays on your device.',
+ recReady:'Recording ready: {s}. Download it in the format you want.',
+ dlOriginal:'Download original ({f})',dlMp3:'Download MP3',dlWav:'Download WAV',
+ micDenied:'Could not access the microphone. Check the browser permission and try again.',
+ micUnsupported:'This browser does not support microphone recording.',
+ needFile:'Choose a file first.',needTwo:'Add at least two audios to join.',
+ badRange:'End must be greater than start.',
+ loadingEngine:'Downloading the audio engine (first time only)…',processing:'Processing…',
+ elapsed:'elapsed',cancel:'Cancel',cancelled:'Cancelled. Nothing was downloaded.',
+ failed:'Something went wrong while processing. Check the file is a valid audio and try again.',
+ result:'Done',before:'Before',after:'After',smaller:'{p}% smaller',download:'Download file',
+ infoName:'File',infoSize:'Size',infoDur:'Duration',infoCodec:'Codec',infoBitrate:'Bitrate',
+ infoRate:'Sample rate',infoChannels:'Channels',mono:'Mono (1)',stereo:'Stereo (2)',chN:'{n} channels',
+ unknown:'—',waveFail:'Could not draw the waveform for this file, but you can still trim by time.',
+ joinHint:'Files are joined in list order. Different formats can be mixed.',
+ extractHint:'Works with MP4, MOV, WebM, MKV and other videos that have an audio track.',
+ infoHint:'The analysis runs on your device; nothing is uploaded.',
+ durFmt:'{m} min {s} s'
+},
+es:{
+ heroTitle:'Edita audio <span class="hl">gratis</span>, directo en el navegador',
+ heroSub:'Convertir, cortar, unir, cambiar velocidad y tono, grabar y mucho más. Sin registro, sin fila, sin marca de agua — y tu archivo nunca sale del dispositivo.',
+ badge1:'100% en tu dispositivo',badge2:'Sin registro',badge3:'Sin límite de tamaño',badge4:'Sin marca de agua',
+ searchPh:'Buscar herramienta…',emptyMsg:'Ninguna herramienta con ese nombre.',
+ back:'← Todas las herramientas',famBadge:'Familia Bambu',famTitle:'Familia Bambu',portal:'Portal',
+ footerNote:'BambuÁudio forma parte de la Familia Bambu: herramientas gratuitas que funcionan en tu navegador. Ningún archivo se sube a un servidor.',
+ convert:'Convertir audio',convertDesc:'MP3, WAV, M4A, OGG, FLAC y AAC — de cualquier formato a cualquier formato.',convertTag:'Más usado',
+ cut:'Cortar audio',cutDesc:'Elige inicio y fin en la forma de onda, con fade in y fade out.',
+ join:'Unir audios',joinDesc:'Une varios archivos en uno solo, en el orden que quieras.',
+ speed:'Velocidad y tono',speedDesc:'Acelera, desacelera o haz la voz más grave/aguda, sin que uno afecte al otro.',
+ volume:'Volumen',volumeDesc:'Sube, baja o normaliza el volumen al estándar de streaming.',
+ silence:'Quitar silencio',silenceDesc:'Corta el silencio del inicio y del final y acorta pausas largas.',
+ record:'Grabar con el micrófono',recordDesc:'Graba tu voz y descarga MP3 o WAV, sin instalar nada.',recordTag:'Nuevo',
+ extract:'Extraer audio de video',extractDesc:'Saca el MP3 de un MP4, MOV o WebM en segundos.',
+ info:'Información del archivo',infoDesc:'Duración, bitrate, canales, frecuencia de muestreo y códec.',
+ dropAudio:'Arrastra tu audio aquí',dropAudios:'Arrastra tus audios aquí',dropVideo:'Arrastra tu video aquí',
+ dropHint:'o toca el botón para elegir del dispositivo',choose:'Elegir archivo',chooseMany:'Elegir archivos',
+ addMore:'Añadir más',remove:'Quitar',moveUp:'Mover arriba',moveDown:'Mover abajo',
+ engineNote:'La primera vez, el motor de audio (unos 30 MB) se descarga y queda en caché. Después todo funciona en tu dispositivo. Los archivos muy largos pueden tardar: el procesamiento usa tu procesador.',
+ format:'Formato de salida',bitrate:'Calidad (bitrate)',sampleRate:'Frecuencia de muestreo',keepRate:'Mantener original',
+ runConvert:'Convertir',runCut:'Cortar y descargar',runJoin:'Unir y descargar',runSpeed:'Aplicar y descargar',
+ runVolume:'Aplicar y descargar',runSilence:'Quitar silencio',runExtract:'Extraer MP3',runInfo:'Analizar archivo',
+ start:'Inicio (segundos)',end:'Fin (segundos)',fadeIn:'Fade in (segundos)',fadeOut:'Fade out (segundos)',
+ playSel:'Escuchar fragmento',stopPlay:'Parar',selDur:'Fragmento de {s}',
+ speedLbl:'Velocidad',pitchLbl:'Tono (semitonos)',pitchHint:'Positivo = más agudo, negativo = más grave. 12 semitonos = una octava.',
+ volMode:'Modo',volAdjust:'Ajustar volumen',volNormalize:'Normalizar (streaming)',gainLbl:'Ganancia',
+ normalizeHint:'Normaliza a −16 LUFS, el estándar de Spotify/YouTube, sin saturar los picos.',
+ maxPause:'Pausa máxima conservada',pauseSec:'{s} s',threshold:'Sensibilidad al silencio',
+ thrSoft:'Suave (−40 dB)',thrMid:'Media (−50 dB)',thrHard:'Fuerte (−60 dB)',
+ recStart:'Empezar a gravar',recStop:'Parar grabación',recAgain:'Grabar de nuevo',
+ recHint:'El navegador pedirá permiso para usar el micrófono. La grabación queda solo en tu dispositivo.',
+ recReady:'Grabación lista: {s}. Descárgala en el formato que quieras.',
+ dlOriginal:'Descargar original ({f})',dlMp3:'Descargar MP3',dlWav:'Descargar WAV',
+ micDenied:'No pude acceder al micrófono. Revisa el permiso del navegador e inténtalo de nuevo.',
+ micUnsupported:'Este navegador no admite grabación con micrófono.',
+ needFile:'Elige un archivo primero.',needTwo:'Añade al menos dos audios para unir.',
+ badRange:'El fin debe ser mayor que el inicio.',
+ loadingEngine:'Descargando el motor de audio (solo la primera vez)…',processing:'Procesando…',
+ elapsed:'transcurridos',cancel:'Cancelar',cancelled:'Cancelado. No se descargó nada.',
+ failed:'Algo salió mal en el procesamiento. Comprueba que el archivo sea un audio válido e inténtalo de nuevo.',
+ result:'Listo',before:'Antes',after:'Después',smaller:'{p}% menor',download:'Descargar archivo',
+ infoName:'Archivo',infoSize:'Tamaño',infoDur:'Duración',infoCodec:'Códec',infoBitrate:'Bitrate',
+ infoRate:'Frecuencia de muestreo',infoChannels:'Canales',mono:'Mono (1)',stereo:'Estéreo (2)',chN:'{n} canales',
+ unknown:'—',waveFail:'No pude dibujar la forma de onda de este archivo, pero aún puedes cortar por tiempos.',
+ joinHint:'Los archivos se unen en el orden de la lista. Se pueden mezclar formatos distintos.',
+ extractHint:'Funciona con MP4, MOV, WebM, MKV y otros videos con pista de audio.',
+ infoHint:'El análisis se hace en tu dispositivo; no se sube nada.',
+ durFmt:'{m} min {s} s'
+}};
+var lang='pt';
+function detectLang(){
+ var q=new URLSearchParams(location.search).get('lang');
+ if(q&&I18N[q])return q;
+ try{var saved=localStorage.getItem('bambuaudio-lang');if(saved&&I18N[saved])return saved;}catch(e){}
+ var nav=(navigator.language||'en').toLowerCase();
+ if(nav.indexOf('pt')===0)return 'pt';
+ if(nav.indexOf('es')===0)return 'es';
+ return 'en';
+}
+function t(key,vars){
+ var s=(I18N[lang]&&I18N[lang][key])||I18N.pt[key]||key;
+ if(vars)for(var k in vars)s=s.split('{'+k+'}').join(vars[k]);
+ return s;
+}
+
+/* ---------- icons (Lucide-style paths) ---------- */
+var ICONS={
+convert:'<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+cut:'<circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/>',
+join:'<path d="m12 2 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/>',
+speed:'<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+volume:'<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>',
+silence:'<path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/>',
+record:'<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>',
+extract:'<path d="m22 8-6 4 6 4V8z"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
+info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+check:'<path d="M20 6 9 17l-5-5"/>',
+shield:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/>',
+download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+up:'<path d="m18 15-6-6-6 6"/>',down:'<path d="m6 9 6 6 6-6"/>',
+play:'<path d="m6 4 14 8-14 8z"/>',square:'<rect x="5" y="5" width="14" height="14" rx="2"/>'
+};
+function icon(name,size){return '<svg width="'+(size||22)+'" height="'+(size||22)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[name]+'</svg>';}
+
+var TOOLS=[
+{id:'convert',icon:'convert',hero:true,tag:'convertTag'},
+{id:'cut',icon:'cut'},
+{id:'join',icon:'join',multi:true},
+{id:'speed',icon:'speed'},
+{id:'volume',icon:'volume'},
+{id:'silence',icon:'silence'},
+{id:'record',icon:'record',tag:'recordTag'},
+{id:'extract',icon:'extract',video:true},
+{id:'info',icon:'info'}
+];
+var FAMILY=[
+['portal','https://mariobignami.github.io/'],
+['BambuPDF','https://mariobignami.github.io/bambupdf/'],
+['BambuVídeo','https://mariobignami.github.io/bambu-video/'],
+['BambuÁudio','https://mariobignami.github.io/bambu-audio/'],
+['BambuFoto','https://mariobignami.github.io/bambu-foto/'],
+['BambuQR','https://mariobignami.github.io/bambu-qr/'],
+['BambuCurrículo','https://mariobignami.github.io/bambu-curriculo/'],
+['BambuCalc','https://mariobignami.github.io/bambu-calc/'],
+['BambuDev','https://mariobignami.github.io/bambu-dev/'],
+['BambuNegócio','https://mariobignami.github.io/bambu-negocio/'],
+['BambuTexto','https://mariobignami.github.io/bambu-texto/'],
+['BambuMoeda','https://mariobignami.github.io/bambu-moeda/'],
+['FipeFácil','https://mariobignami.github.io/fipefacil/']
+];
+
+var state={tool:null,files:[],busy:false,cancelled:false,ffmpeg:null,ffmpegLoading:null,
+ logBuf:[],progressCb:null,resultUrl:null,previewUrl:null,startAt:0,timer:null,
+ cut:{dur:0,start:0,end:0,peaks:null},rec:{mr:null,chunks:[],blob:null,url:null,t0:0,timer:null,stream:null}};
+
+function fmtSize(n){
+ if(!isFinite(n))return '—';
+ if(n<1024)return n+' B';
+ if(n<1024*1024)return (n/1024).toFixed(0)+' KB';
+ if(n<1024*1024*1024)return (n/1048576).toFixed(1).replace('.',lang==='en'?'.':',')+' MB';
+ return (n/1073741824).toFixed(2)+' GB';
+}
+function fmtClock(sec){
+ sec=Math.max(0,Math.round(sec||0));
+ var m=Math.floor(sec/60),s=sec%60;
+ return m+':'+(s<10?'0':'')+s;
+}
+function fmtDurLong(sec){
+ if(!isFinite(sec)||sec<=0)return '—';
+ var m=Math.floor(sec/60),s=Math.round(sec%60);
+ if(s===60){m++;s=0;}
+ return t('durFmt',{m:m,s:s});
+}
+function extOf(name){var m=/\.([a-z0-9]+)$/i.exec(name||'');return m?m[1].toLowerCase():'';}
+function baseName(name){return (name||'audio').replace(/\.[^.]+$/,'')||'audio';}
+
+/* ---------- home ---------- */
+function renderHome(){
+ $('heroTitle').innerHTML=t('heroTitle');
+ $('heroSub').textContent=t('heroSub');
+ $('badges').innerHTML=['badge1','badge2','badge3','badge4'].map(function(k){
+   return '<span class="badge">'+icon(k==='badge1'?'shield':'check',15)+esc(t(k))+'</span>';}).join('');
+ $('searchInput').placeholder=t('searchPh');
+ $('emptyMsg').textContent=t('emptyMsg');
+ $('backBtn').textContent=t('back');
+ $('footerNote').textContent=t('footerNote');
+ $('famBadge').textContent=t('famBadge');
+ $('famTitle').textContent=t('famTitle');
+ $('familyLinks').innerHTML=FAMILY.map(function(f){
+   var label=f[0]==='portal'?t('portal'):f[0];
+   var cur=f[0]==='BambuÁudio'?' aria-current="page"':'';
+   return '<a href="'+f[1]+'" target="_blank" rel="noopener"'+cur+'>'+esc(label)+'</a>';}).join('');
+ renderGrid($('searchInput').value||'');
+ document.querySelectorAll('.lang-switch button').forEach(function(b){
+   b.setAttribute('aria-pressed',b.getAttribute('data-lang')===lang?'true':'false');});
+ document.documentElement.lang=lang==='pt'?'pt-BR':lang;
+}
+function renderGrid(q){
+ q=(q||'').toLowerCase();
+ var list=TOOLS.filter(function(tool){
+   return !q||(t(tool.id)+' '+t(tool.id+'Desc')).toLowerCase().indexOf(q)>=0;});
+ $('toolGrid').innerHTML=list.map(function(tool){
+   return '<button class="card'+(tool.hero?' hero-card':'')+'" data-tool="'+tool.id+'">'
+    +'<span class="ic">'+icon(tool.icon)+'</span>'
+    +(tool.tag?'<span class="tag">'+esc(t(tool.tag))+'</span>':'')
+    +'<h2>'+esc(t(tool.id))+'</h2><p>'+esc(t(tool.id+'Desc'))+'</p></button>';}).join('');
+ $('emptyMsg').classList.toggle('hidden',list.length>0);
+ document.querySelectorAll('[data-tool]').forEach(function(el){
+   el.addEventListener('click',function(){openTool(el.getAttribute('data-tool'));});});
+}
+function showHome(){
+ stopPreview();stopRecording(true);
+ state.tool=null;state.files=[];
+ $('toolView').classList.add('hidden');
+ $('homeView').classList.remove('hidden');
+ window.scrollTo(0,0);
+}
+
+/* ---------- tool view skeleton ---------- */
+function field(label,inner){return '<label class="field">'+esc(label)+inner+'</label>';}
+function select(id,opts,val){return '<select id="'+id+'">'+opts.map(function(o){
+ return '<option value="'+o[0]+'"'+(String(o[0])===String(val)?' selected':'')+'>'+esc(o[1])+'</option>';}).join('')+'</select>';}
+function seg(id,opts,val){return '<div class="seg" id="'+id+'" role="group">'+opts.map(function(o){
+ return '<button type="button" data-val="'+o[0]+'" aria-pressed="'+(String(o[0])===String(val))+'">'+esc(o[1])+'</button>';}).join('')+'</div>';}
+function segVal(id){var el=document.querySelector('#'+id+' button[aria-pressed="true"]');
+ return el?el.getAttribute('data-val'):null;}
+function wireSeg(id,onChange){var box=$(id);if(!box)return;
+ box.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
+  box.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false');});
+  b.setAttribute('aria-pressed','true');if(onChange)onChange(b.getAttribute('data-val'));});});}
+function bitrateOpts(){return [[96,'96 kbps'],[128,'128 kbps'],[192,'192 kbps'],[256,'256 kbps'],[320,'320 kbps']];}
+function fmtOpts(){return [['mp3','MP3'],['wav','WAV'],['m4a','M4A (AAC)'],['ogg','OGG (Vorbis)'],['flac','FLAC'],['aac','AAC']];}
+
+function controlsHtml(id){
+ switch(id){
+ case 'convert':return '<div class="controls">'
+  +field(t('format'),select('optFormat',fmtOpts(),'mp3'))
+  +'<span id="bitrateWrap">'+field(t('bitrate'),select('optBitrate',bitrateOpts(),192))+'</span>'
+  +field(t('sampleRate'),select('optRate',[[0,t('keepRate')],[22050,'22.050 Hz'],[44100,'44.100 Hz'],[48000,'48.000 Hz']],0))
+  +'</div>';
+ case 'cut':return '<div class="wave-wrap hidden" id="waveWrap"><canvas id="waveCanvas" width="960" height="240"></canvas>'
+  +'<div class="wave-times"><span id="waveStartLbl">0:00</span><span id="waveSelLbl"></span><span id="waveEndLbl">0:00</span></div></div>'
+  +'<div class="controls">'
+  +field(t('start'),'<input type="number" id="optStart" value="0" min="0" step="0.1" style="width:130px">')
+  +field(t('end'),'<input type="number" id="optEnd" value="0" min="0" step="0.1" style="width:130px">')
+  +field(t('fadeIn'),'<input type="number" id="optFadeIn" value="0" min="0" max="30" step="0.1" style="width:110px">')
+  +field(t('fadeOut'),'<input type="number" id="optFadeOut" value="0" min="0" max="30" step="0.1" style="width:110px">')
+  +field(t('format'),select('optFormat',[['mp3','MP3'],['wav','WAV']],'mp3'))
+  +'</div>'
+  +'<div class="btn-row"><button type="button" class="btn ghost" id="playSelBtn">'+icon('play',18)+esc(t('playSel'))+'</button></div>'
+  +'<audio id="previewAudio" class="hidden" preload="auto"></audio>';
+ case 'join':return '<div class="controls">'
+  +field(t('format'),select('optFormat',[['mp3','MP3'],['wav','WAV'],['m4a','M4A (AAC)']],'mp3'))
+  +'<span id="bitrateWrap">'+field(t('bitrate'),select('optBitrate',bitrateOpts(),192))+'</span>'
+  +'</div><p class="note">'+esc(t('joinHint'))+'</p>';
+ case 'speed':return '<div class="controls">'
+  +'<label class="field">'+esc(t('speedLbl'))+' <span class="val" id="speedVal">1.00×</span>'
+  +'<input type="range" id="optSpeed" min="0.5" max="2" step="0.05" value="1"></label>'
+  +'<label class="field">'+esc(t('pitchLbl'))+' <span class="val" id="pitchVal">0</span>'
+  +'<input type="range" id="optPitch" min="-12" max="12" step="1" value="0"></label>'
+  +field(t('format'),select('optFormat',[['mp3','MP3'],['wav','WAV']],'mp3'))
+  +'</div><p class="note">'+esc(t('pitchHint'))+'</p>';
+ case 'volume':return '<div class="controls">'
+  +'<div class="field">'+esc(t('volMode'))+seg('optVolMode',[['adjust',t('volAdjust')],['normalize',t('volNormalize')]],'normalize')+'</div>'
+  +'<label class="field hidden" id="gainWrap">'+esc(t('gainLbl'))+' <span class="val" id="gainVal">+6 dB</span>'
+  +'<input type="range" id="optGain" min="-20" max="20" step="1" value="6"></label>'
+  +field(t('format'),select('optFormat',[['mp3','MP3'],['wav','WAV']],'mp3'))
+  +'</div><p class="note" id="volHint">'+esc(t('normalizeHint'))+'</p>';
+ case 'silence':return '<div class="controls">'
+  +field(t('maxPause'),select('optPause',[[0.3,t('pauseSec',{s:'0,3'})],[0.8,t('pauseSec',{s:'0,8'})],[1.5,t('pauseSec',{s:'1,5'})],[3,t('pauseSec',{s:'3'})]],0.8))
+  +field(t('threshold'),select('optThr',[[-40,t('thrSoft')],[-50,t('thrMid')],[-60,t('thrHard')]],-50))
+  +field(t('format'),select('optFormat',[['mp3','MP3'],['wav','WAV']],'mp3'))
+  +'</div>';
+ case 'extract':return '<div class="controls">'
+  +field(t('bitrate'),select('optBitrate',bitrateOpts(),192))
+  +'</div><p class="note">'+esc(t('extractHint'))+'</p>';
+ case 'info':return '<p class="note">'+esc(t('infoHint'))+'</p><div id="infoArea"></div>';
+ }
+ return '';
+}
+var RUN_KEY={convert:'runConvert',cut:'runCut',join:'runJoin',speed:'runSpeed',volume:'runVolume',
+ silence:'runSilence',extract:'runExtract',info:'runInfo'};
+
+function openTool(id){
+ stopPreview();stopRecording(true);
+ state.tool=id;state.files=[];
+ state.cut={dur:0,start:0,end:0,peaks:null};
+ $('homeView').classList.add('hidden');
+ $('toolView').classList.remove('hidden');
+ $('toolTitle').textContent=t(id);
+ $('toolSub').textContent=t(id+'Desc');
+ var tool=TOOLS.filter(function(x){return x.id===id;})[0];
+ var html='';
+ if(id==='record'){
+  html='<div style="text-align:center;padding:10px 0 4px">'
+   +'<div class="rec-time"><span class="rec-dot" id="recDot"></span><span id="recTime">0:00</span></div>'
+   +'<p class="note">'+esc(t('recHint'))+'</p>'
+   +'<div class="btn-row" style="justify-content:center">'
+   +'<button type="button" class="btn" id="recBtn">'+icon('record',18)+esc(t('recStart'))+'</button></div>'
+   +'<div id="recResult"></div></div>';
+ }else{
+  var accept=tool.video?'video/*,.mkv,.mov,.mp4,.webm':'audio/*,.mp3,.wav,.m4a,.ogg,.flac,.aac,.opus,.wma,.aiff';
+  var dropLbl=tool.video?t('dropVideo'):(tool.multi?t('dropAudios'):t('dropAudio'));
+  html='<div class="drop" id="dropZone">'+icon(tool.video?'extract':'music',40)
+   +'<p>'+esc(dropLbl)+'</p><p class="hint">'+esc(t('dropHint'))+'</p>'
+   +'<button type="button" class="btn ghost" id="chooseBtn">'+icon('upload',18)
+   +esc(tool.multi?t('chooseMany'):t('choose'))+'</button>'
+   +'<input type="file" id="fileInput" class="hidden" accept="'+accept+'"'+(tool.multi?' multiple':'')+'></div>'
+   +'<ul class="file-list" id="fileList"></ul>'
+   +controlsHtml(id);
+ }
+ html+='<div class="msg" id="msgBox" role="alert"></div>'
+  +'<div class="progress-area hidden" id="progressArea"><div class="progress-track">'
+  +'<div class="progress-bar" id="progressBar"></div></div>'
+  +'<p class="progress-line" id="progressLine"></p></div>'
+  +'<div id="resultArea"></div>';
+ if(id!=='record'){
+  html+='<div class="btn-row"><button type="button" class="btn" id="runBtn">'+icon('download',18)+esc(t(RUN_KEY[id]))+'</button>'
+   +'<button type="button" class="btn ghost hidden" id="cancelBtn">'+esc(t('cancel'))+'</button></div>'
+   +'<p class="note">'+esc(t('engineNote'))+'</p>';
+ }else{
+  html+='<div class="btn-row hidden"><button type="button" class="btn ghost hidden" id="cancelBtn">'+esc(t('cancel'))+'</button></div>'
+   +'<p class="note">'+esc(t('engineNote'))+'</p>';
+ }
+ $('toolPanel').innerHTML=html;
+ wireTool(id,tool);
+ window.scrollTo(0,0);
+}
+function showMsg(text,kind){
+ var box=$('msgBox');if(!box)return;
+ if(!text){box.className='msg';box.textContent='';return;}
+ box.className='msg show '+(kind||'err');box.textContent=text;
+}
+function renderFileList(){
+ var ul=$('fileList');if(!ul)return;
+ ul.innerHTML=state.files.map(function(f,i){
+  var btns='';
+  if(state.tool==='join'){
+   btns='<button type="button" class="icon-btn" data-act="up" data-i="'+i+'" aria-label="'+esc(t('moveUp'))+'"'+(i===0?' disabled':'')+'>'+icon('up',17)+'</button>'
+    +'<button type="button" class="icon-btn" data-act="down" data-i="'+i+'" aria-label="'+esc(t('moveDown'))+'"'+(i===state.files.length-1?' disabled':'')+'>'+icon('down',17)+'</button>';
+  }
+  return '<li><span class="fn">'+esc(f.name)+'</span><span class="fs">'+fmtSize(f.size)+'</span>'+btns
+   +'<button type="button" class="icon-btn" data-act="del" data-i="'+i+'" aria-label="'+esc(t('remove'))+'">'+icon('x',17)+'</button></li>';
+ }).join('');
+ ul.querySelectorAll('button[data-act]').forEach(function(b){
+  b.addEventListener('click',function(){
+   var i=+b.getAttribute('data-i'),act=b.getAttribute('data-act');
+   if(act==='del')state.files.splice(i,1);
+   if(act==='up'&&i>0){var tmp=state.files[i-1];state.files[i-1]=state.files[i];state.files[i]=tmp;}
+   if(act==='down'&&i<state.files.length-1){var tmp2=state.files[i+1];state.files[i+1]=state.files[i];state.files[i]=tmp2;}
+   renderFileList();
+   if(state.tool==='cut')setupCut();
+  });});
+}
+function addFiles(fileArr,tool){
+ var files=Array.prototype.slice.call(fileArr||[]);
+ if(!files.length)return;
+ if(tool.multi)state.files=state.files.concat(files);
+ else state.files=[files[0]];
+ showMsg('');
+ renderFileList();
+ if(state.tool==='cut')setupCut();
+}
+function wireTool(id,tool){
+ if(id==='record'){
+  $('recBtn').addEventListener('click',toggleRecord);
+  return;
+ }
+ var dz=$('dropZone'),input=$('fileInput');
+ $('chooseBtn').addEventListener('click',function(){input.click();});
+ input.addEventListener('change',function(){addFiles(input.files,tool);input.value='';});
+ ['dragenter','dragover'].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.add('over');});});
+ ['dragleave','drop'].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.remove('over');});});
+ dz.addEventListener('drop',function(e){addFiles(e.dataTransfer.files,tool);});
+ var fmt=$('optFormat');
+ if(fmt&&$('bitrateWrap')){
+  var syncBit=function(){$('bitrateWrap').classList.toggle('hidden',fmt.value==='wav'||fmt.value==='flac');};
+  fmt.addEventListener('change',syncBit);syncBit();
+ }
+ if(id==='speed'){
+  $('optSpeed').addEventListener('input',function(){
+   $('speedVal').textContent=(+$('optSpeed').value).toFixed(2).replace('.',lang==='en'?'.':',')+'×';});
+  $('optPitch').addEventListener('input',function(){
+   var v=+$('optPitch').value;$('pitchVal').textContent=(v>0?'+':'')+v;});
+ }
+ if(id==='volume'){
+  wireSeg('optVolMode',function(v){
+   $('gainWrap').classList.toggle('hidden',v!=='adjust');
+   $('volHint').textContent=v==='normalize'?t('normalizeHint'):'';
+  });
+  $('optGain').addEventListener('input',function(){
+   var v=+$('optGain').value;$('gainVal').textContent=(v>0?'+':'')+v+' dB';});
+ }
+ if(id==='cut'){
+  ['optStart','optEnd'].forEach(function(fid){
+   $(fid).addEventListener('input',function(){
+    state.cut.start=parseFloat($('optStart').value)||0;
+    state.cut.end=parseFloat($('optEnd').value)||0;
+    drawWave();updateSelLbl();
+   });});
+  $('playSelBtn').addEventListener('click',togglePreview);
+  wireWaveDrag();
+ }
+ $('runBtn').addEventListener('click',runJob);
+ $('cancelBtn').addEventListener('click',cancelRun);
+}
+
+/* ---------- ffmpeg engine (single-thread, works on GitHub Pages) ---------- */
+var CDNS=['https://cdn.jsdelivr.net/npm/','https://unpkg.com/'];
+function loadScript(src){return new Promise(function(resolve,reject){
+ var s=document.createElement('script');s.src=src;
+ s.onload=resolve;s.onerror=function(){s.remove();reject(new Error('load '+src));};
+ document.head.appendChild(s);});}
+async function loadScriptFallback(path){
+ var lastErr=null;
+ for(var i=0;i<CDNS.length;i++){
+   try{await loadScript(CDNS[i]+path);return;}
+   catch(e){lastErr=e;}
+ }
+ throw lastErr||new Error('load '+path);
+}
+var blobCache={};
+/* Own toBlobURL: the util package's UMD build leaves its global
+   undefined in real browsers, so don't depend on it. */
+async function toBlobURL(url,mime){
+ var r=await fetch(url);
+ if(!r.ok)throw new Error('HTTP '+r.status+' '+url);
+ var blob=await r.blob();
+ return URL.createObjectURL(new Blob([blob],{type:mime}));
+}
+async function blobUrlFallback(path,mime){
+ if(blobCache[path])return blobCache[path];
+ var lastErr=null;
+ for(var i=0;i<CDNS.length;i++){
+   try{blobCache[path]=await toBlobURL(CDNS[i]+path,mime);return blobCache[path];}
+   catch(e){lastErr=e;}
+ }
+ throw lastErr||new Error('fetch '+path);
+}
+async function fetchTextFallback(path){
+ var lastErr=null;
+ for(var i=0;i<CDNS.length;i++){
+   try{
+     var r=await fetch(CDNS[i]+path);
+     if(!r.ok)throw new Error('HTTP '+r.status+' '+CDNS[i]+path);
+     return await r.text();
+   }catch(e){lastErr=e;}
+ }
+ throw lastErr||new Error('fetch '+path);
+}
+function newFFmpeg(){
+ var ff=new window.FFmpegWASM.FFmpeg();
+ ff.on('log',function(ev){state.logBuf.push(ev.message);
+   if(state.logBuf.length>400)state.logBuf.shift();});
+ ff.on('progress',function(ev){if(state.progressCb)state.progressCb(ev);});
+ return ff;
+}
+/* The ESM class worker imports ./const.js and ./errors.js, which a blob
+   URL cannot resolve. Inline those two small modules so the worker is
+   one self-contained module script. */
+async function esmWorkerBlobURL(){
+ if(blobCache.esmWorker)return blobCache.esmWorker;
+ var base='@ffmpeg/ffmpeg@0.12.15/dist/esm/';
+ var parts=await Promise.all([fetchTextFallback(base+'const.js'),
+   fetchTextFallback(base+'errors.js'),fetchTextFallback(base+'worker.js')]);
+ var code=parts[0].replace(/^export /gm,'')+'\n'
+   +parts[1].replace(/^export /gm,'')+'\n'
+   +parts[2].replace(/^import[\s\S]*?from\s+"[^"]+";/gm,'');
+ blobCache.esmWorker=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
+ return blobCache.esmWorker;
+}
+async function loadEngineAttempt(strategy){
+ if(!window.FFmpegWASM)await loadScriptFallback('@ffmpeg/ffmpeg@0.12.15/dist/umd/ffmpeg.js');
+ var ff=newFFmpeg();
+ try{
+   if(strategy==='esm'){
+     await ff.load({
+       coreURL:await blobUrlFallback('@ffmpeg/core@0.12.10/dist/esm/ffmpeg-core.js','text/javascript'),
+       wasmURL:await blobUrlFallback('@ffmpeg/core@0.12.10/dist/esm/ffmpeg-core.wasm','application/wasm'),
+       classWorkerURL:await esmWorkerBlobURL()
+     });
+   }else if(strategy==='classic'){
+     await ff.load({
+       coreURL:await blobUrlFallback('@ffmpeg/core@0.12.10/dist/umd/ffmpeg-core.js','text/javascript'),
+       wasmURL:await blobUrlFallback('@ffmpeg/core@0.12.10/dist/umd/ffmpeg-core.wasm','application/wasm')
+     });
+   }else{
+     /* Single-thread @ffmpeg/core: 814.ffmpeg.js is the class worker. */
+     await ff.load({
+       coreURL:await blobUrlFallback('@ffmpeg/core@0.12.10/dist/umd/ffmpeg-core.js','text/javascript'),
+       wasmURL:await blobUrlFallback('@ffmpeg/core@0.12.10/dist/umd/ffmpeg-core.wasm','application/wasm'),
+       classWorkerURL:await blobUrlFallback('@ffmpeg/ffmpeg@0.12.15/dist/umd/814.ffmpeg.js','text/javascript')
+     });
+   }
+ }catch(e){try{ff.terminate();}catch(_){}throw e;}
+ return ff;
+}
+async function loadEngine(onStatus){
+ if(state.ffmpeg)return state.ffmpeg;
+ if(state.ffmpegLoading)return state.ffmpegLoading;
+ state.ffmpegLoading=(async function(){
+   if(onStatus)onStatus(t('loadingEngine'));
+   var strategies=['umd-class','esm','classic'],errors=[];
+   for(var i=0;i<strategies.length;i++){
+     try{
+       state.ffmpeg=await loadEngineAttempt(strategies[i]);
+       return state.ffmpeg;
+     }catch(e){
+       if(state.cancelled)throw e;
+       errors.push(strategies[i]+': '+((e&&e.name)||'Error')+': '+((e&&e.message)||e));
+     }
+   }
+   throw new Error(errors.join(' | '));
+ })();
+ try{return await state.ffmpegLoading;}
+ catch(e){state.ffmpegLoading=null;throw e;}
+}
+function setProgress(pct,label){
+ var area=$('progressArea');if(!area)return;
+ area.classList.remove('hidden');
+ $('progressBar').style.width=Math.max(0,Math.min(100,pct))+'%';
+ var el=Math.round((Date.now()-state.startAt)/1000);
+ $('progressLine').textContent=(label||t('processing'))+' '+Math.round(pct)+'% · '+fmtClock(el)+' '+t('elapsed');
+}
+function beginRun(){
+ state.busy=true;state.cancelled=false;state.startAt=Date.now();
+ var rb=$('runBtn');if(rb)rb.disabled=true;
+ var cb=$('cancelBtn');if(cb)cb.classList.remove('hidden');
+ var ra=$('resultArea');if(ra)ra.innerHTML='';
+ showMsg('');
+ setProgress(0);
+ state.timer=setInterval(function(){
+   var line=$('progressLine');
+   if(line&&state.busy){var el=Math.round((Date.now()-state.startAt)/1000);
+     line.textContent=line.textContent.replace(/·.*$/,'· '+fmtClock(el)+' '+t('elapsed'));}
+ },1000);
+}
+function endRun(){
+ state.busy=false;state.progressCb=null;
+ if(state.timer)clearInterval(state.timer);
+ var rb=$('runBtn');if(rb)rb.disabled=false;
+ var cb=$('cancelBtn');if(cb)cb.classList.add('hidden');
+ var pa=$('progressArea');if(pa)pa.classList.add('hidden');
+}
+function cancelRun(){
+ if(!state.busy)return;
+ state.cancelled=true;
+ if(state.ffmpeg){try{state.ffmpeg.terminate();}catch(e){}
+   state.ffmpeg=null;state.ffmpegLoading=null;}
+}
+async function writeInput(ff,file,name){
+ var buf=new Uint8Array(await file.arrayBuffer());
+ await ff.writeFile(name,buf);
+}
+async function execJob(ff,args,progressSpan){
+ state.progressCb=function(ev){
+   var p=isFinite(ev.progress)?Math.max(0,Math.min(1,ev.progress)):0;
+   setProgress(progressSpan[0]+p*(progressSpan[1]-progressSpan[0]));
+ };
+ var code=await ff.exec(args);
+ state.progressCb=null;
+ if(state.cancelled)throw new Error('cancelled');
+ return code;
+}
+async function readOut(ff,name,mime){
+ var data=await ff.readFile(name);
+ return new Blob([data.buffer||data],{type:mime});
+}
+async function cleanupFs(ff,names){
+ for(var i=0;i<names.length;i++){try{await ff.deleteFile(names[i]);}catch(e){}}
+}
+var MIME={mp3:'audio/mpeg',wav:'audio/wav',m4a:'audio/mp4',ogg:'audio/ogg',flac:'audio/flac',aac:'audio/aac'};
+function encodeArgs(fmt,bitrate){
+ switch(fmt){
+  case 'mp3':return ['-c:a','libmp3lame','-b:a',(bitrate||192)+'k'];
+  case 'wav':return ['-c:a','pcm_s16le'];
+  case 'm4a':return ['-c:a','aac','-b:a',(bitrate||192)+'k','-movflags','+faststart'];
+  case 'ogg':return ['-c:a','libvorbis','-b:a',(bitrate||192)+'k'];
+  case 'flac':return ['-c:a','flac'];
+  case 'aac':return ['-c:a','aac','-b:a',(bitrate||192)+'k'];
+ }
+ return ['-c:a','libmp3lame','-b:a','192k'];
+}
+function showResult(blob,outName,extraHtml,origSize){
+ if(state.resultUrl)URL.revokeObjectURL(state.resultUrl);
+ state.resultUrl=URL.createObjectURL(blob);
+ var orig=origSize!=null?origSize:(state.files[0]?state.files[0].size:0);
+ var html='<div class="result-box"><h3>'+esc(t('result'))+' · '+esc(outName)+'</h3>'
+  +'<audio controls src="'+state.resultUrl+'"></audio>'
+  +'<div class="size-compare"><span>'+esc(t('before'))+': '+fmtSize(orig)+'</span>'
+  +'<span>'+esc(t('after'))+': '+fmtSize(blob.size)+'</span>';
+ if(orig&&blob.size<orig)html+='<span class="save">'+esc(t('smaller',{p:Math.round((1-blob.size/orig)*100)}))+'</span>';
+ html+='</div>'+(extraHtml||'')
+  +'<div class="btn-row"><a class="btn" href="'+state.resultUrl+'" download="'+esc(outName)+'">'
+  +icon('download',18)+esc(t('download'))+'</a></div></div>';
+ $('resultArea').innerHTML=html;
+}
+/* Probe with ffmpeg -i and parse its log (no ffprobe in the wasm core). */
+async function probeFile(ff,file,inName){
+ state.logBuf=[];
+ try{await ff.exec(['-i',inName]);}catch(e){}
+ var log=state.logBuf.join('\n');
+ var info={duration:0,codec:'',sampleRate:0,channels:0,bitrate:0};
+ var dm=/Duration:\s*(\d+):(\d+):([\d.]+)/.exec(log);
+ if(dm)info.duration=(+dm[1])*3600+(+dm[2])*60+parseFloat(dm[3]);
+ var bm=/Duration:[^,]*,\s*start:[^,]*,\s*bitrate:\s*(\d+)\s*kb\/s/.exec(log);
+ if(bm)info.bitrate=+bm[1];
+ var sm=/Stream #\d+:\d+[^:]*:\s*Audio:\s*([a-z0-9_]+)[^,]*,\s*(\d+)\s*Hz,\s*([^,]+),/.exec(log);
+ if(sm){
+   info.codec=sm[1];info.sampleRate=+sm[2];
+   var ch=sm[3].trim().toLowerCase();
+   if(ch==='mono')info.channels=1;
+   else if(ch==='stereo')info.channels=2;
+   else{var cm=/(\d+)\.(\d+)/.exec(ch);info.channels=cm?(+cm[1])+(+cm[2]):0;}
+ }
+ var abm=/Audio:[^\n]*?(\d+)\s*kb\/s/.exec(log);
+ if(abm)info.bitrate=+abm[1];
+ return info;
+}
+
+/* ---------- jobs ---------- */
+function inNameFor(file,i){return 'in'+(i||0)+'.'+(extOf(file.name)||'bin');}
+async function simpleJob(buildArgs,outFmt,suffix){
+ var file=state.files[0];
+ var ff=await loadEngine(function(m){setProgress(2,m);});
+ var inName=inNameFor(file),outName='out.'+outFmt;
+ await writeInput(ff,file,inName);
+ var args=await buildArgs(ff,inName,outName);
+ var code=await execJob(ff,args,[5,100]);
+ if(code!==0){await cleanupFs(ff,[inName,outName]);throw new Error('ffmpeg '+code);}
+ var blob=await readOut(ff,outName,MIME[outFmt]);
+ await cleanupFs(ff,[inName,outName]);
+ showResult(blob,baseName(file.name)+suffix+'.'+outFmt);
+}
+async function jobConvert(){
+ var fmt=$('optFormat').value;
+ var bitrate=$('optBitrate')?+$('optBitrate').value:192;
+ var rate=+$('optRate').value;
+ await simpleJob(function(ff,inName,outName){
+  var args=['-i',inName,'-vn'];
+  if(rate)args.push('-ar',String(rate));
+  return args.concat(encodeArgs(fmt,bitrate)).concat(['-y',outName]);
+ },fmt,'-bambu');
+}
+async function jobCut(){
+ var start=parseFloat($('optStart').value)||0;
+ var end=parseFloat($('optEnd').value)||0;
+ if(end<=start){showMsg(t('badRange'));return;}
+ var fadeIn=parseFloat($('optFadeIn').value)||0;
+ var fadeOut=parseFloat($('optFadeOut').value)||0;
+ var fmt=$('optFormat').value;
+ var dur=end-start;
+ await simpleJob(function(ff,inName,outName){
+  var args=['-ss',String(start),'-to',String(end),'-i',inName,'-vn'];
+  var filters=[];
+  if(fadeIn>0)filters.push('afade=t=in:st=0:d='+Math.min(fadeIn,dur));
+  if(fadeOut>0)filters.push('afade=t=out:st='+Math.max(0,dur-fadeOut)+':d='+Math.min(fadeOut,dur));
+  if(filters.length)args.push('-af',filters.join(','));
+  return args.concat(encodeArgs(fmt,192)).concat(['-y',outName]);
+ },fmt,'-corte');
+}
+async function jobJoin(){
+ var fmt=$('optFormat').value;
+ var bitrate=$('optBitrate')?+$('optBitrate').value:192;
+ var ff=await loadEngine(function(m){setProgress(2,m);});
+ var names=[],args=[];
+ for(var i=0;i<state.files.length;i++){
+  var n=inNameFor(state.files[i],i);names.push(n);
+  await writeInput(ff,state.files[i],n);
+  args.push('-i',n);
+ }
+ var parts=[],labels='';
+ for(var j=0;j<names.length;j++){
+  parts.push('['+j+':a]aresample=44100[a'+j+']');
+  labels+='[a'+j+']';
+ }
+ var fc=parts.join(';')+';'+labels+'concat=n='+names.length+':v=0:a=1[out]';
+ var outName='out.'+fmt;
+ args.push('-filter_complex',fc,'-map','[out]');
+ args=args.concat(encodeArgs(fmt,bitrate)).concat(['-y',outName]);
+ var code=await execJob(ff,args,[5,100]);
+ if(code!==0){await cleanupFs(ff,names.concat([outName]));throw new Error('ffmpeg '+code);}
+ var blob=await readOut(ff,outName,MIME[fmt]);
+ var total=state.files.reduce(function(a,f){return a+f.size;},0);
+ await cleanupFs(ff,names.concat([outName]));
+ showResult(blob,'bambu-audio-juntado.'+fmt,'',total);
+}
+function atempoChain(factor){
+ var parts=[];
+ var f=factor;
+ while(f>2){parts.push('atempo=2');f/=2;}
+ while(f<0.5){parts.push('atempo=0.5');f*=2;}
+ parts.push('atempo='+f.toFixed(4));
+ return parts;
+}
+async function jobSpeed(){
+ var speed=parseFloat($('optSpeed').value)||1;
+ var semis=parseInt($('optPitch').value,10)||0;
+ var fmt=$('optFormat').value;
+ var file=state.files[0];
+ await simpleJob(async function(ff,inName,outName){
+  var filters=[];
+  if(semis!==0){
+   var info=await probeFile(ff,file,inName);
+   var rate=info.sampleRate||44100;
+   var ratio=Math.pow(2,semis/12);
+   filters.push('asetrate='+Math.round(rate*ratio),'aresample='+rate);
+   filters=filters.concat(atempoChain(1/ratio));
+  }
+  if(speed!==1)filters=filters.concat(atempoChain(speed));
+  var args=['-i',inName,'-vn'];
+  if(filters.length)args.push('-af',filters.join(','));
+  return args.concat(encodeArgs(fmt,192)).concat(['-y',outName]);
+ },fmt,'-velocidade');
+}
+async function jobVolume(){
+ var mode=segVal('optVolMode')||'normalize';
+ var fmt=$('optFormat').value;
+ await simpleJob(function(ff,inName,outName){
+  var filter=mode==='normalize'
+   ?'loudnorm=I=-16:TP=-1.5:LRA=11'
+   :'volume='+(parseInt($('optGain').value,10)||0)+'dB';
+  return ['-i',inName,'-vn','-af',filter].concat(encodeArgs(fmt,192)).concat(['-y',outName]);
+ },fmt,'-volume');
+}
+async function jobSilence(){
+ var pause=parseFloat($('optPause').value)||0.8;
+ var thr=parseInt($('optThr').value,10)||-50;
+ var fmt=$('optFormat').value;
+ var trim='silenceremove=start_periods=1:start_duration=0.1:start_threshold='+thr+'dB';
+ var filter=trim+',areverse,'+trim+',areverse'
+  +',silenceremove=stop_periods=-1:stop_duration='+pause+':stop_threshold='+thr+'dB';
+ await simpleJob(function(ff,inName,outName){
+  return ['-i',inName,'-vn','-af',filter].concat(encodeArgs(fmt,192)).concat(['-y',outName]);
+ },fmt,'-sem-silencio');
+}
+async function jobExtract(){
+ var bitrate=+$('optBitrate').value||192;
+ await simpleJob(function(ff,inName,outName){
+  return ['-i',inName,'-vn'].concat(encodeArgs('mp3',bitrate)).concat(['-y',outName]);
+ },'mp3','-audio');
+}
+async function jobInfo(){
+ var file=state.files[0];
+ var ff=await loadEngine(function(m){setProgress(2,m);});
+ var inName=inNameFor(file);
+ await writeInput(ff,file,inName);
+ setProgress(60);
+ var info=await probeFile(ff,file,inName);
+ await cleanupFs(ff,[inName]);
+ setProgress(100);
+ var chTxt=info.channels===1?t('mono'):info.channels===2?t('stereo')
+  :info.channels>2?t('chN',{n:info.channels}):t('unknown');
+ var rows=[
+  [t('infoName'),file.name],
+  [t('infoSize'),fmtSize(file.size)],
+  [t('infoDur'),info.duration?fmtDurLong(info.duration)+' ('+fmtClock(info.duration)+')':t('unknown')],
+  [t('infoCodec'),info.codec||t('unknown')],
+  [t('infoBitrate'),info.bitrate?info.bitrate+' kbps':t('unknown')],
+  [t('infoRate'),info.sampleRate?info.sampleRate.toLocaleString(lang==='en'?'en-US':'pt-BR')+' Hz':t('unknown')],
+  [t('infoChannels'),chTxt]
+ ];
+ $('infoArea').innerHTML='<table class="info-table">'+rows.map(function(r){
+  return '<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>';}).join('')+'</table>';
+}
+var JOBS={convert:jobConvert,cut:jobCut,join:jobJoin,speed:jobSpeed,volume:jobVolume,
+ silence:jobSilence,extract:jobExtract,info:jobInfo};
+async function runJob(){
+ if(state.busy)return;
+ if(state.tool==='join'&&state.files.length<2){showMsg(t('needTwo'));return;}
+ if(state.tool!=='join'&&!state.files.length){showMsg(t('needFile'));return;}
+ stopPreview();
+ beginRun();
+ try{
+  await JOBS[state.tool]();
+ }catch(e){
+  if(state.cancelled||(e&&e.message==='cancelled'))showMsg(t('cancelled'),'warn');
+  else{showMsg(t('failed'));if(window.console)console.error(e);}
+ }finally{endRun();}
+}
+
+/* ---------- cut: waveform + preview ---------- */
+async function setupCut(){
+ var file=state.files[0];
+ var wrap=$('waveWrap');
+ if(!file){if(wrap)wrap.classList.add('hidden');return;}
+ stopPreview();
+ if(state.previewUrl)URL.revokeObjectURL(state.previewUrl);
+ state.previewUrl=URL.createObjectURL(file);
+ var audio=$('previewAudio');
+ if(audio)audio.src=state.previewUrl;
+ try{
+  var buf=await file.arrayBuffer();
+  var AC=window.AudioContext||window.webkitAudioContext;
+  var ctx=new AC();
+  var decoded=await ctx.decodeAudioData(buf.slice(0));
+  if(ctx.close)ctx.close();
+  state.cut.dur=decoded.duration;
+  var data=decoded.getChannelData(0);
+  var buckets=480,peaks=new Float32Array(buckets);
+  var per=Math.floor(data.length/buckets)||1;
+  for(var i=0;i<buckets;i++){
+   var max=0,start=i*per;
+   for(var j=0;j<per;j+=Math.max(1,Math.floor(per/200))){
+    var v=Math.abs(data[start+j]||0);if(v>max)max=v;
+   }
+   peaks[i]=max;
+  }
+  state.cut.peaks=peaks;
+ }catch(e){
+  state.cut.peaks=null;
+  showMsg(t('waveFail'),'warn');
+  await new Promise(function(resolve){
+   if(!audio){resolve();return;}
+   var done=function(){audio.removeEventListener('loadedmetadata',done);resolve();};
+   audio.addEventListener('loadedmetadata',done);
+   setTimeout(resolve,3000);
+  });
+  if(audio&&isFinite(audio.duration))state.cut.dur=audio.duration;
+ }
+ state.cut.start=0;state.cut.end=state.cut.dur;
+ if($('optStart'))$('optStart').value='0';
+ if($('optEnd'))$('optEnd').value=state.cut.dur?state.cut.dur.toFixed(1):'0';
+ if(wrap&&state.cut.peaks)wrap.classList.remove('hidden');
+ drawWave();updateSelLbl();
+}
+function updateSelLbl(){
+ var lbl=$('waveSelLbl');if(!lbl)return;
+ var s=parseFloat(($('optStart')||{}).value)||0;
+ var e=parseFloat(($('optEnd')||{}).value)||0;
+ lbl.textContent=e>s?t('selDur',{s:fmtClock(e-s)}):'';
+ if($('waveEndLbl'))$('waveEndLbl').textContent=fmtClock(state.cut.dur);
+}
+function drawWave(){
+ var canvas=$('waveCanvas');
+ if(!canvas||!state.cut.peaks||!state.cut.dur)return;
+ var dpr=window.devicePixelRatio||1;
+ var w=canvas.clientWidth||960,h=120;
+ canvas.width=w*dpr;canvas.height=h*dpr;
+ var g=canvas.getContext('2d');g.scale(dpr,dpr);
+ var styles=getComputedStyle(document.documentElement);
+ var accent=styles.getPropertyValue('--accent').trim()||'#4f46e5';
+ var muted=styles.getPropertyValue('--muted').trim()||'#888';
+ var peaks=state.cut.peaks,n=peaks.length,bw=w/n;
+ var sX=(state.cut.start/state.cut.dur)*w,eX=(state.cut.end/state.cut.dur)*w;
+ for(var i=0;i<n;i++){
+  var x=i*bw,bh=Math.max(2,peaks[i]*(h-16));
+  g.fillStyle=(x>=sX&&x<=eX)?accent:muted;
+  g.globalAlpha=(x>=sX&&x<=eX)?1:0.45;
+  g.fillRect(x,(h-bh)/2,Math.max(1,bw-1),bh);
+ }
+ g.globalAlpha=1;g.fillStyle=accent;
+ g.fillRect(sX-1.5,0,3,h);g.fillRect(eX-1.5,0,3,h);
+}
+function wireWaveDrag(){
+ var canvas=$('waveCanvas');if(!canvas)return;
+ var dragging=null;
+ function posToTime(e){
+  var r=canvas.getBoundingClientRect();
+  var x=Math.min(Math.max(e.clientX-r.left,0),r.width);
+  return state.cut.dur?(x/r.width)*state.cut.dur:0;
+ }
+ canvas.addEventListener('pointerdown',function(e){
+  if(!state.cut.dur)return;
+  var time=posToTime(e);
+  dragging=Math.abs(time-state.cut.start)<=Math.abs(time-state.cut.end)?'start':'end';
+  canvas.setPointerCapture(e.pointerId);
+  move(e);
+ });
+ function move(e){
+  if(!dragging)return;
+  var time=Math.round(posToTime(e)*10)/10;
+  if(dragging==='start')state.cut.start=Math.min(time,state.cut.end-0.1);
+  else state.cut.end=Math.max(time,state.cut.start+0.1);
+  if($('optStart'))$('optStart').value=state.cut.start.toFixed(1);
+  if($('optEnd'))$('optEnd').value=state.cut.end.toFixed(1);
+  drawWave();updateSelLbl();
+ }
+ canvas.addEventListener('pointermove',move);
+ ['pointerup','pointercancel'].forEach(function(ev){
+  canvas.addEventListener(ev,function(){dragging=null;});});
+}
+function stopPreview(){
+ var audio=$('previewAudio');
+ if(audio&&!audio.paused)audio.pause();
+ var btn=$('playSelBtn');
+ if(btn)btn.innerHTML=icon('play',18)+esc(t('playSel'));
+}
+function togglePreview(){
+ var audio=$('previewAudio');
+ if(!audio||!state.files.length){showMsg(t('needFile'));return;}
+ if(!audio.paused){stopPreview();return;}
+ var start=parseFloat($('optStart').value)||0;
+ var end=parseFloat($('optEnd').value)||0;
+ audio.currentTime=start;
+ audio.play();
+ var btn=$('playSelBtn');
+ if(btn)btn.innerHTML=icon('square',18)+esc(t('stopPlay'));
+ audio.ontimeupdate=function(){
+  if(end>start&&audio.currentTime>=end)stopPreview();
+ };
+ audio.onended=stopPreview;
+}
+
+/* ---------- recorder ---------- */
+function toggleRecord(){
+ if(state.rec.mr&&state.rec.mr.state==='recording'){state.rec.mr.stop();return;}
+ startRecording();
+}
+async function startRecording(){
+ showMsg('');
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==='undefined'){
+  showMsg(t('micUnsupported'));return;
+ }
+ var stream;
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({audio:true});
+ }catch(e){showMsg(t('micDenied'));return;}
+ state.rec.stream=stream;state.rec.chunks=[];state.rec.blob=null;
+ var mime='';
+ var candidates=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'];
+ for(var i=0;i<candidates.length;i++){
+  if(MediaRecorder.isTypeSupported(candidates[i])){mime=candidates[i];break;}
+ }
+ var mr=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream);
+ state.rec.mr=mr;
+ mr.ondataavailable=function(e){if(e.data&&e.data.size)state.rec.chunks.push(e.data);};
+ mr.onstop=function(){
+  if(state.rec.timer)clearInterval(state.rec.timer);
+  if(state.rec.stream)state.rec.stream.getTracks().forEach(function(tr){tr.stop();});
+  state.rec.stream=null;
+  var type=mr.mimeType||'audio/webm';
+  state.rec.blob=new Blob(state.rec.chunks,{type:type});
+  var secs=(Date.now()-state.rec.t0)/1000;
+  var dot=$('recDot');if(dot)dot.classList.remove('live');
+  var btn=$('recBtn');
+  if(btn)btn.innerHTML=icon('record',18)+esc(t('recAgain'));
+  renderRecResult(secs,type);
+ };
+ mr.start(250);
+ state.rec.t0=Date.now();
+ var dot=$('recDot');if(dot)dot.classList.add('live');
+ var btn=$('recBtn');
+ if(btn)btn.innerHTML=icon('square',18)+esc(t('recStop'));
+ var rr=$('recResult');if(rr)rr.innerHTML='';
+ state.rec.timer=setInterval(function(){
+  var el=$('recTime');
+  if(el)el.textContent=fmtClock((Date.now()-state.rec.t0)/1000);
+ },250);
+}
+function stopRecording(silent){
+ if(state.rec.mr&&state.rec.mr.state==='recording'){
+  if(silent){state.rec.mr.onstop=null;}
+  try{state.rec.mr.stop();}catch(e){}
+ }
+ if(state.rec.timer)clearInterval(state.rec.timer);
+ if(state.rec.stream)state.rec.stream.getTracks().forEach(function(tr){tr.stop();});
+ state.rec.stream=null;state.rec.mr=null;
+}
+function renderRecResult(secs,type){
+ var box=$('recResult');if(!box||!state.rec.blob)return;
+ if(state.rec.url)URL.revokeObjectURL(state.rec.url);
+ state.rec.url=URL.createObjectURL(state.rec.blob);
+ var ext=type.indexOf('mp4')>=0?'m4a':type.indexOf('ogg')>=0?'ogg':'webm';
+ box.innerHTML='<div class="result-box" style="text-align:left"><h3>'+esc(t('recReady',{s:fmtClock(secs)}))+'</h3>'
+  +'<audio controls src="'+state.rec.url+'"></audio>'
+  +'<div class="size-compare"><span>'+fmtSize(state.rec.blob.size)+'</span></div>'
+  +'<div class="btn-row">'
+  +'<a class="btn" href="'+state.rec.url+'" download="bambu-gravacao.'+ext+'">'+icon('download',18)+esc(t('dlOriginal',{f:ext.toUpperCase()}))+'</a>'
+  +'<button type="button" class="btn ghost" id="recMp3">'+esc(t('dlMp3'))+'</button>'
+  +'<button type="button" class="btn ghost" id="recWav">'+esc(t('dlWav'))+'</button>'
+  +'</div><div id="recConv"></div></div>';
+ $('recMp3').addEventListener('click',function(){convertRecording('mp3',ext);});
+ $('recWav').addEventListener('click',function(){convertRecording('wav',ext);});
+}
+async function convertRecording(fmt,ext){
+ if(state.busy||!state.rec.blob)return;
+ state.files=[new File([state.rec.blob],'bambu-gravacao.'+ext,{type:state.rec.blob.type})];
+ beginRun();
+ try{
+  var file=state.files[0];
+  var ff=await loadEngine(function(m){setProgress(2,m);});
+  var inName='in.'+ext,outName='out.'+fmt;
+  await writeInput(ff,file,inName);
+  var args=['-i',inName,'-vn'].concat(encodeArgs(fmt,192)).concat(['-y',outName]);
+  var code=await execJob(ff,args,[5,100]);
+  if(code!==0)throw new Error('ffmpeg '+code);
+  var blob=await readOut(ff,outName,MIME[fmt]);
+  await cleanupFs(ff,[inName,outName]);
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  a.href=url;a.download='bambu-gravacao.'+fmt;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},4000);
+ }catch(e){
+  if(state.cancelled)showMsg(t('cancelled'),'warn');
+  else showMsg(t('failed'));
+ }finally{endRun();state.files=[];}
+}
+
+/* ---------- init ---------- */
+lang=detectLang();
+renderHome();
+$('searchInput').addEventListener('input',function(){renderGrid(this.value);});
+$('brandBtn').addEventListener('click',showHome);
+$('backBtn').addEventListener('click',showHome);
+document.querySelectorAll('.lang-switch button').forEach(function(b){
+ b.addEventListener('click',function(){
+  lang=b.getAttribute('data-lang');
+  try{localStorage.setItem('bambuaudio-lang',lang);}catch(e){}
+  renderHome();
+  if(state.tool)openTool(state.tool);
+ });});
+window.addEventListener('resize',function(){if(state.tool==='cut')drawWave();});
+/* AdSense slot: request an ad; collapse the space if nothing fills. */
+try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}
+setTimeout(function(){
+ var slot=$('adSlot');
+ if(slot&&slot.offsetHeight<10)slot.style.display='none';
+},3500);
+</script>
+</body>
+</html>
