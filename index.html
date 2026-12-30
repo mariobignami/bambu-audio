@@ -247,13 +247,18 @@ nav.fam a[aria-current="page"]{background:var(--accent);color:var(--accent-ink);
 <div class="panel" id="toolPanel"></div>
 </section>
 
-<div class="ad-slot" id="adSlot">
-<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5726177251340565" data-ad-slot="3191846831" data-ad-format="auto" data-full-width-responsive="true"></ins>
-</div>
+
 </main>
 
 <!-- bambu:seo-tool -->
 
+
+<section class="bambu-conteudo-editorial" style="max-width:880px;margin:40px auto;padding:0 20px;line-height:1.65">
+<h2>Áudio tratado em poucos cliques</h2>
+<p>Nesta frente você converte áudio entre formatos, corta trechos, junta vários áudios, altera a velocidade, aumenta o volume, remove trechos de silêncio, grava áudio pelo microfone e extrai o áudio de um vídeo.</p>
+<p>Serve para quem trabalha com voz e som: o professor que corta o silêncio do começo da gravação da aula, quem recebe um áudio longo e quer só o trecho importante, quem grava um recado e precisa converter para um formato que o outro aparelho abre, ou quem quer ouvir uma entrevista em velocidade maior.</p>
+<p>Limites: aumentar o volume de uma gravação muito baixa também aumenta o ruído de fundo. Alterar a velocidade pode deixar a voz mais aguda ou mais grave, dependendo do ajuste. E a gravação pelo navegador depende da permissão do microfone no seu aparelho.</p>
+</section>
 <footer><div class="wrap">
 <p id="footerNote"></p>
 <p class="fam-title"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 22V8"/><path d="M12 8C12 5 9.5 3 6 3c0 3.5 2 5.5 6 5z"/><path d="M12 13c0-3 2.5-5 6-5 0 3.5-2 5.5-6 5z"/></svg><span id="famTitle">Família Bambu</span></p>
@@ -422,7 +427,7 @@ function detectLang(){
  var q=new URLSearchParams(location.search).get('lang');
  if(q&&I18N[q])return q;
  try{var saved=localStorage.getItem('bambuaudio-lang');if(saved&&I18N[saved])return saved;}catch(e){}
- var nav=(navigator.language||'en').toLowerCase();
+ var nav='pt';
  if(nav.indexOf('pt')===0)return 'pt';
  if(nav.indexOf('es')===0)return 'es';
  return 'en';
